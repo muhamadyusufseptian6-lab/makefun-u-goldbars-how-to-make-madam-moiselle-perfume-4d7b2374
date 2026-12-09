@@ -12,5 +12,10 @@ const ENTRY =
   "alcohol, macerate 14 days. Patch-test; flammable. Vanilla-musk till midnight.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+// Gate guard: the kit accepts 1 to 280 characters of non-whitespace text.
+if (ENTRY.length < 1 || ENTRY.length > 280 || ENTRY.trim().length === 0) {
+  console.error(`entry is ${ENTRY.length} chars, outside the 1-280 gate`);
+  process.exit(1);
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
